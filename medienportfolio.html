@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medienportfolio – HAK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #f8f7f4;
+      --bg2:     #f0ede8;
+      --bg3:     #e8e4dc;
+      --text:    #1a1814;
+      --muted:   #6b6558;
+      --accent:  #8b6914;
+      --accent2: #b8860b;
+      --accentl: rgba(139,105,20,.1);
+      --border:  rgba(0,0,0,0.09);
+      --card:    #ffffff;
+      --shadow:  0 2px 16px rgba(0,0,0,.07);
+      --radius:  12px;
+      --ff-d:    'Fraunces', Georgia, serif;
+      --ff-b:    'Plus Jakarta Sans', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--ff-b); font-size: 16px; line-height: 1.7; min-height: 100vh; }
+    .page { display: none; animation: fadeIn .35s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(248,247,244,.92); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); padding: 0 clamp(1rem,5vw,4rem); }
+    .nav-inner { max-width: 1100px; margin: auto; display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
+    .nav-logo { font-family: var(--ff-d); font-size: 1.15rem; font-weight: 700; color: var(--text); cursor: pointer; letter-spacing: -.02em; flex-shrink: 0; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: .2rem; list-style: none; flex-wrap: wrap; }
+    .nav-links li a { display: block; padding: .4rem .7rem; color: var(--muted); text-decoration: none; font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border-radius: 6px; transition: color .2s, background .2s; }
+    .nav-links li a:hover, .nav-links li a.active { color: var(--accent); background: var(--accentl); }
+
+    /* HERO */
+    .hero {
+      min-height: calc(100vh - 64px); display: flex; align-items: center;
+      padding: clamp(3rem,8vw,6rem) clamp(1rem,5vw,4rem);
+      position: relative; overflow: hidden;
+      background:
+        linear-gradient(to bottom, rgba(248,247,244,.80) 0%, rgba(248,247,244,.96) 100%),
+        url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1600&q=80&auto=format&fit=crop') center/cover no-repeat;
+    }
+    .hero-content { max-width: 1100px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; width: 100%; position: relative; z-index: 1; }
+    .hero-eyebrow { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 1.25rem; }
+    .hero h1 { font-family: var(--ff-d); font-size: clamp(2.4rem,5vw,4rem); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; margin-bottom: 1.5rem; }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-desc { color: var(--muted); font-size: 1.05rem; line-height: 1.8; margin-bottom: 2rem; }
+    .hero-cta { display: inline-flex; align-items: center; gap: .6rem; background: var(--accent); color: #fff; font-weight: 700; font-size: .9rem; padding: .85rem 1.75rem; border-radius: 8px; text-decoration: none; cursor: pointer; border: none; transition: background .2s, transform .15s; letter-spacing: .03em; }
+    .hero-cta:hover { background: var(--accent2); transform: translateY(-2px); }
+    .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); transition: transform .2s; }
+    .stat-card:hover { transform: translateY(-3px); }
+    .stat-num { font-family: var(--ff-d); font-size: 2.5rem; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: .5rem; }
+    .stat-label { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+
+    /* SECTION */
+    .section { padding: clamp(3rem,6vw,5rem) clamp(1rem,5vw,4rem); }
+    .section-inner { max-width: 1100px; margin: auto; }
+    .section-label { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: .75rem; }
+    .section-title { font-family: var(--ff-d); font-size: clamp(1.8rem,3.5vw,2.6rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 1rem; }
+    .section-sub { color: var(--muted); max-width: 560px; font-size: 1rem; margin-bottom: 3rem; }
+
+    /* SUBJECT GRID */
+    .subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px,1fr)); gap: 1.25rem; align-items: stretch; }
+    .subject-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem 1.5rem; cursor: pointer; text-decoration: none; display: flex; flex-direction: column; box-shadow: var(--shadow); transition: border-color .2s, transform .2s, box-shadow .2s; position: relative; overflow: hidden; min-height: 200px; }
+    .subject-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+    .subject-card:hover::before { transform: scaleX(1); }
+    .subject-card:hover { border-color: rgba(139,105,20,.25); transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,.1); }
+    .subject-icon { font-size: 1.75rem; margin-bottom: 1rem; display: block; }
+    .subject-code { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: .4rem; }
+    .subject-name { font-weight: 600; font-size: .95rem; margin-bottom: .4rem; line-height: 1.3; color: var(--text); flex: 1; }
+    .subject-count { font-size: .78rem; color: var(--muted); margin-top: auto; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: center; }
+    .about-img-placeholder { aspect-ratio: 3/4; max-width: 280px; background: var(--bg2); border: 1px dashed var(--border); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; color: var(--muted); font-size: .85rem; }
+    .about-img-placeholder span { font-size: 3rem; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+    .about-tag { background: var(--bg2); border: 1px solid var(--border); font-size: .78rem; padding: .3rem .75rem; border-radius: 20px; color: var(--muted); font-weight: 500; }
+    .about-highlight { font-family: var(--ff-d); font-size: 1.5rem; font-weight: 300; font-style: italic; color: var(--accent); margin-bottom: 1rem; line-height: 1.35; }
+
+    /* SUBJECT HEADER */
+    .subj-header { padding: clamp(3rem,6vw,4.5rem) clamp(1rem,5vw,4rem) 2rem; border-bottom: 1px solid var(--border); background: linear-gradient(135deg, var(--bg2) 0%, var(--bg) 100%); }
+    .subj-header-inner { max-width: 1100px; margin: auto; }
+    .subj-back { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .85rem; cursor: pointer; margin-bottom: 1.5rem; transition: color .2s; background: none; border: none; }
+    .subj-back:hover { color: var(--accent); }
+    .subj-badge { display: inline-block; background: var(--accentl); border: 1px solid rgba(139,105,20,.25); color: var(--accent); font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; padding: .3rem .8rem; border-radius: 20px; margin-bottom: 1rem; }
+    .subj-title { font-family: var(--ff-d); font-size: clamp(2rem,4vw,3rem); font-weight: 700; letter-spacing: -.03em; margin-bottom: .75rem; }
+    .subj-desc { color: var(--muted); max-width: 600px; font-size: 1rem; }
+
+    /* ARTICLE CARDS */
+    .articles-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(310px,1fr)); gap: 1.5rem; }
+    .art-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: pointer; box-shadow: var(--shadow); transition: border-color .25s, transform .25s, box-shadow .25s; text-decoration: none; display: flex; flex-direction: column; }
+    .art-card:hover { border-color: rgba(139,105,20,.3); transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,.1); }
+    .art-card-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; position: relative; overflow: hidden; }
+    .art-card-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,.15)); }
+    .art-card-year { position: absolute; bottom: .75rem; left: 1rem; z-index: 1; font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; color: #fff; background: rgba(0,0,0,.4); padding: .2rem .55rem; border-radius: 4px; }
+    .art-card-body { padding: 1.4rem; flex: 1; }
+    .art-card-tag { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: .6rem; }
+    .art-card-title { font-family: var(--ff-d); font-size: 1.2rem; font-weight: 700; line-height: 1.25; margin-bottom: .7rem; letter-spacing: -.02em; color: var(--text); }
+    .art-card-excerpt { font-size: .87rem; color: var(--muted); line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .art-card-footer { padding: .9rem 1.4rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--bg2); }
+    .art-card-read { font-size: .8rem; font-weight: 700; color: var(--accent); }
+
+    /* ARTICLE DETAIL */
+    .article-page { max-width: 800px; margin: auto; padding: clamp(2rem,5vw,4rem) clamp(1rem,5vw,2rem); }
+    .art-meta { display: flex; align-items: center; gap: .75rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .art-meta-badge { display: inline-flex; align-items: center; background: var(--accentl); border: 1px solid rgba(139,105,20,.25); color: var(--accent); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; padding: .3rem .7rem; border-radius: 20px; }
+    .art-hero-emoji { font-size: 3.5rem; margin-bottom: 1.25rem; display: block; }
+    .art-title { font-family: var(--ff-d); font-size: clamp(1.9rem,4.5vw,3rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; margin-bottom: 1.25rem; }
+    .art-intro { font-size: 1.1rem; color: var(--muted); line-height: 1.8; border-left: 3px solid var(--accent); padding-left: 1.25rem; margin-bottom: 3rem; }
+    .art-divider { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+    .art-section-label { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
+    .art-section-num { width: 30px; height: 30px; border-radius: 50%; background: var(--accentl); border: 1px solid rgba(139,105,20,.3); color: var(--accent); font-size: .78rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .art-section-title { font-family: var(--ff-d); font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; }
+    .art-body p { color: var(--muted); line-height: 1.85; margin-bottom: 1.2rem; font-size: .97rem; }
+    .art-body p strong { color: var(--text); font-weight: 600; }
+    .kompetenz-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-bottom: 1.5rem; }
+    .kompetenz-list li { display: flex; align-items: flex-start; gap: .6rem; font-size: .88rem; color: var(--muted); background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: .7rem 1rem; line-height: 1.45; }
+    .kompetenz-list li::before { content: '✦'; color: var(--accent); flex-shrink: 0; font-size: .65rem; margin-top: .2rem; }
+    .tool-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+    .pill { background: var(--bg2); border: 1px solid var(--border); color: var(--text); font-size: .78rem; font-weight: 500; padding: .3rem .8rem; border-radius: 20px; }
+    .code-block { background: #1e1e2e; border: 1px solid rgba(0,0,0,.15); border-radius: 10px; padding: 1.5rem; font-family: 'JetBrains Mono','Fira Code',monospace; font-size: .8rem; line-height: 1.65; color: #cdd6f4; overflow-x: auto; margin-bottom: 1.5rem; position: relative; }
+    .code-block .code-lang { position: absolute; top: .7rem; right: 1rem; font-size: .62rem; letter-spacing: .15em; text-transform: uppercase; color: #6c7086; font-family: var(--ff-b); }
+    .code-block .kw  { color: #cba6f7; }
+    .code-block .sel { color: #a6e3a1; }
+    .code-block .prop{ color: #89dceb; }
+    .code-block .val { color: #f9e2af; }
+    .code-block .cmt { color: #6c7086; font-style: italic; }
+    .code-block .str { color: #f9e2af; }
+    .ai-note { background: linear-gradient(135deg, var(--accentl), rgba(139,105,20,.05)); border: 1px solid rgba(139,105,20,.2); border-radius: 10px; padding: 1.25rem 1.5rem; margin-top: 1.5rem; }
+    .ai-note-label { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: .6rem; }
+    .ai-note p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .img-placeholder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+    .img-placeholder { background: var(--bg2); border: 1.5px dashed rgba(139,105,20,.25); border-radius: 10px; padding: 2rem 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; font-size: 2rem; text-align: center; }
+    .img-placeholder span { font-size: .76rem; color: var(--muted); font-family: var(--ff-b); line-height: 1.4; }
+    .img-placeholder-single { background: var(--bg2); border: 1.5px dashed rgba(139,105,20,.25); border-radius: 10px; padding: 2rem 1rem; display: flex; flex-direction: column; align-items: center; gap: .6rem; font-size: 2.5rem; text-align: center; margin: 1.5rem 0; }
+    .img-placeholder-single span { font-size: .8rem; color: var(--muted); font-family: var(--ff-b); }
+    code { background: var(--bg2); border: 1px solid var(--border); padding: .1rem .4rem; border-radius: 4px; font-family: 'JetBrains Mono','Fira Code',monospace; font-size: .82em; color: var(--accent2); }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); padding: 2.5rem clamp(1rem,5vw,4rem); text-align: center; background: var(--bg2); }
+    footer p { color: var(--muted); font-size: .85rem; }
+    footer strong { color: var(--accent); }
+
+    /* RESPONSIVE */
+    /* ── PREMIUM CAROUSEL ── */
+    .apc-section {
+      padding: 0;
+      border-top: 1px solid var(--border);
+      background: #08080e;
+      overflow: hidden;
+    }
+    .apc-wrap {
+      position: relative;
+      width: 100%;
+      height: 680px;
+      overflow: hidden;
+    }
+    .apc-btns {
+      position: absolute; top: 1.4rem; right: 1.8rem;
+      z-index: 20; display: flex; gap: .5rem;
+    }
+    .apc-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+      color: #fff; cursor: pointer; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .apc-btn:hover { background: rgba(255,255,255,.22); }
+
+    .apc-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      position: relative;
+    }
+    /* Each slide is absolutely positioned */
+    .apc-item {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      will-change: width, left, right, opacity, filter, height, box-shadow;
+      transition:
+        width 1s cubic-bezier(.22,1,.36,1),
+        left 1s cubic-bezier(.22,1,.36,1),
+        right 1s cubic-bezier(.22,1,.36,1),
+        opacity 1s cubic-bezier(.22,1,.36,1),
+        filter 1s cubic-bezier(.22,1,.36,1),
+        height 1s cubic-bezier(.22,1,.36,1),
+        box-shadow 1s cubic-bezier(.22,1,.36,1);
+    }
+    /* CENTER – big hero */
+    .apc-item.pos-center {
+      width: 68%;
+      height: 100%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      opacity: 1;
+      filter: brightness(1);
+      box-shadow: 0 40px 120px rgba(0,0,0,.8);
+    }
+    /* PREV – left peek */
+    .apc-item.pos-prev {
+      width: 18%;
+      height: 86%;
+      left: 0%;
+      transform: translateY(-50%);
+      z-index: 3;
+      opacity: .55;
+      filter: brightness(.45);
+    }
+    /* NEXT – right peek */
+    .apc-item.pos-next {
+      width: 18%;
+      height: 86%;
+      left: auto;
+      right: 0%;
+      transform: translateY(-50%);
+      z-index: 3;
+      opacity: .55;
+      filter: brightness(.45);
+    }
+    /* FAR – hidden off-screen */
+    .apc-item.pos-far-prev {
+      width: 10%;
+      height: 70%;
+      left: -6%;
+      transform: translateY(-50%);
+      z-index: 2;
+      opacity: 0;
+      filter: brightness(.3);
+    }
+    .apc-item.pos-far-next {
+      width: 10%;
+      height: 70%;
+      right: -6%; left: auto;
+      transform: translateY(-50%);
+      z-index: 2;
+      opacity: 0;
+      filter: brightness(.3);
+    }
+
+    .apc-item-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+    }
+    .apc-item-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.93) 0%, rgba(0,0,0,.35) 50%, rgba(0,0,0,.06) 100%);
+    }
+    .apc-item-content { display: none; }
+
+    /* Fixed text layer – sits below the carousel, never moves */
+    .apc-text-layer {
+      background: #08080e;
+      padding: 2rem 3rem 2.5rem;
+      min-height: 140px;
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+    }
+    .apc-text-panel {
+      display: none;
+      max-width: 720px;
+    }
+    .apc-text-panel.active { display: block; }
+    .apc-item-tag {
+      font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+      color: #c8a45a; font-weight: 700; margin-bottom: .5rem;
+    }
+    .apc-item-title {
+      font-family: var(--ff-d);
+      font-size: clamp(1.9rem,3.8vw,3rem);
+      font-weight: 700; color: #fff;
+      line-height: 1.12; margin-bottom: .5rem;
+    }
+    .apc-item-sub {
+      font-size: .93rem; color: rgba(255,255,255,.52); line-height: 1.55;
+    }
+    .apc-cta {
+      display: inline-flex; align-items: center; gap: .5rem;
+      margin-top: 1.2rem;
+      background: rgba(255,255,255,.13); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.28); color: #fff;
+      font-size: .85rem; font-weight: 600;
+      padding: .6rem 1.5rem; border-radius: 24px;
+      cursor: pointer; transition: background .2s;
+    }
+    .apc-cta:hover { background: rgba(255,255,255,.26); }
+
+    .apc-dots {
+      display: flex; justify-content: center; gap: .5rem;
+      padding: 1.3rem 0 1.8rem; background: #08080e;
+    }
+    .apc-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(255,255,255,.18); cursor: pointer;
+      transition: background .3s, transform .3s;
+    }
+    .apc-dot.active { background: #c8a45a; transform: scale(1.55); }
+
+    @media (max-width: 768px) {
+      .hero-content { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-placeholder { max-width: 100%; aspect-ratio: 2/1; }
+      .kompetenz-list { grid-template-columns: 1fr; }
+      .articles-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 480px) {
+      .subject-grid { grid-template-columns: 1fr 1fr; }
+      .img-placeholder-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">Portfolio<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('home')" id="nav-home">Start</a></li>
+      <li><a href="#" onclick="showPage('imsk')" id="nav-imsk">IMSK</a></li>
+      <li><a href="#" onclick="showPage('koea')" id="nav-koea">KOEA</a></li>
+      <li><a href="#" onclick="showPage('minf')" id="nav-minf">MINF</a></li>
+      <li><a href="#" onclick="showPage('ntma')" id="nav-ntma">NTMA</a></li>
+      <li><a href="#" onclick="showPage('wop')"  id="nav-wop">WOP</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-content">
+      <div>
+        <p class="hero-eyebrow">Medienportfolio · HAK</p>
+        <h1>Kommunikation &amp; <em>Medien&shy;informatik</em></h1>
+        <p class="hero-desc">Willkommen in meinem digitalen Lernportfolio. Hier dokumentiere ich meine schulischen Projekte, technischen Umsetzungen und persönlichen Reflexionen aus fünf Jahrgängen der HAK mit Schwerpunkt Kommunikation und Medieninformatik.</p>
+        <button class="hero-cta" onclick="document.getElementById('subj-overview').scrollIntoView({behavior:'smooth'})">Zu den Fächern ↓</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-num" data-target="5" data-suffix="">0</div><div class="stat-label">Fächer</div></div>
+        <div class="stat-card"><div class="stat-num" data-target="11" data-suffix="">0</div><div class="stat-label">Beiträge</div></div>
+        <div class="stat-card"><div class="stat-num" data-target="5" data-suffix="">0</div><div class="stat-label">Jahrgänge</div></div>
+        <div class="stat-card"><div class="stat-num" data-target="0" data-suffix="HAK">HAK</div><div class="stat-label">Medienzweig</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-top:1px solid var(--border)">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-img-placeholder">
+  <img src="persönlichesbild.jfif" alt="Profilfoto" style="width: 200px; height: auto; border-radius: 50%;">
+</div>
+        <div>
+          <p class="section-label">Über mich</p>
+          <p class="about-highlight">"Kreativität trifft Technologie."</p>
+          <p style="color:var(--muted);line-height:1.85;margin-bottom:1rem">Ich bin Schüler der HAK mit Schwerpunkt <strong style="color:var(--text)">Kommunikation und Medieninformatik</strong>. In meiner Ausbildung vereine ich kreatives Gestalten mit technischem Know-how – von der Bildretusche über Netzwerkkonfiguration bis hin zu Krisenkommunikation und Change Management.</p>
+          <p style="color:var(--muted);line-height:1.85">Dieses Portfolio zeigt meine Lernentwicklung über mehrere Jahrgänge und dokumentiert fachliche sowie persönliche Kompetenzen, die ich im Laufe meiner Ausbildung erworben habe.</p>
+          <div class="about-tags">
+            <span class="about-tag">Webdesign</span><span class="about-tag">Bildbearbeitung</span><span class="about-tag">Netzwerktechnik</span><span class="about-tag">PR &amp; Kommunikation</span><span class="about-tag">Print-Design</span><span class="about-tag">Wirtschaftspsychologie</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="subj-overview" style="border-top:1px solid var(--border)">
+    <div class="section-inner">
+      <p class="section-label">Fächerübersicht</p>
+      <h2 class="section-title">Alle Schwerpunkte</h2>
+      <p class="section-sub">Klicke auf ein Fach, um die zugehörigen Beiträge nach Jahrgang zu sehen.</p>
+      <div class="subject-grid">
+        <a class="subject-card" onclick="showPage('imsk')"><span class="subject-icon">💻</span><div class="subject-code">IMSK</div><div class="subject-name">Webdesign &amp; Coding</div><div class="subject-count">2 Beiträge</div></a>
+        <a class="subject-card" onclick="showPage('koea')"><span class="subject-icon">📣</span><div class="subject-code">KOEA</div><div class="subject-name">Kommunikation &amp; PR</div><div class="subject-count">2 Beiträge</div></a>
+        <a class="subject-card" onclick="showPage('minf')"><span class="subject-icon">🎨</span><div class="subject-code">MINF</div><div class="subject-name">Medieninformatik</div><div class="subject-count">3 Beiträge</div></a>
+        <a class="subject-card" onclick="showPage('ntma')"><span class="subject-icon">🌐</span><div class="subject-code">NTMA</div><div class="subject-name">Netzwerk -management</div><div class="subject-count">2 Beiträge</div></a>
+        <a class="subject-card" onclick="showPage('wop')"><span class="subject-icon">🧠</span><div class="subject-code">WOP</div><div class="subject-name">Wirtschafts -psychologie</div><div class="subject-count">2 Beiträge</div></a>
+      </div>
+    </div>
+  </section>
+  <section class="apc-section">
+    <div class="apc-wrap">
+      <div class="apc-btns">
+        <button class="apc-btn" onclick="apcGo(-1)">←</button>
+        <button class="apc-btn" onclick="apcGo(1)">→</button>
+      </div>
+      <div class="apc-inner" id="apc-track">
+
+        <div class="apc-item" data-article="imsk2">
+          <div class="apc-item-bg" style="background: url('IMSKTITEL1.png') center/cover no-repeat;"></div>
+          <div class="apc-item-overlay"></div>
+        </div>
+
+        <div class="apc-item" data-article="imsk3">
+          <div class="apc-item-bg" style="background: url('IMSKTITEL2.jpg') center/cover no-repeat;"></div>
+          <div class="apc-item-overlay"></div>
+        </div>
+
+        <div class="apc-item" data-article="koea4">
+          <div class="apc-item-bg" style="background: url('KOEATITEL1.jpg') center/cover no-repeat;"></div>
+          <div class="apc-item-overlay"></div>
+        </div>
+
+        <div class="apc-item" data-article="koea5">
+          <div class="apc-item-bg" style="background: url('KOEATITEL2.jpg') center/cover no-repeat;"></div>
+          <div class="apc-item-overlay"></div>
+        </div>
+
+        <div class="apc-item" data-article="minf1">
+          <div class="apc-item-bg" style="background: url('MINFTITEL1.jpg') center/cover no-repeat;"></div>
+          <div class="apc-item-overlay"></div>
+        </div>
+
+        <div class="apc-item" data-article="minf2">
+          <div class="apc-item-bg" style="background: url('MINFTITEL2.jpg') center/cover no-repeat;"></div>
+          <div class="apc-item-overlay"></div>
+        </div>
+
+        <div class="apc-item" data-article="minf3">
+          <div class="apc-item-bg" style="background: url('MINFTITEL3.jpg') center/cover no-repeat;"></div>
+          <div class="apc-item-overlay"></div>
+        </div>
+
+        <div class="apc-item" data-article="ntma3">
+          <div class="apc-item-bg" style="background: url('NTAMTITEL1.jpg') center/cover no-repeat;"></div>
+          <div class="apc-item-overlay"></div>
+        </div>
+
+        <div class="apc-item" data-article="ntma4">
+          <div class="apc-item-bg" style="background: url('NTMATITEL2.jpg') center/cover no-repeat;"></div>
+          <div class="apc-item-overlay"></div>
+        </div>
+
+        <div class="apc-item" data-article="wop4">
+          <div class="apc-item-bg" style="background: url('WOPTITEL1.jpg') center/cover no-repeat;"></div>
+          <div class="apc-item-overlay"></div>
+        </div>
+
+        <div class="apc-item" data-article="wop5">
+          <div class="apc-item-bg" style="background: url('WOPTITEL2.jpg') center/cover no-repeat;"></div>
+          <div class="apc-item-overlay"></div>
+        </div>
+
+      </div>
+    </div><!-- end apc-wrap -->
+
+    <div class="apc-text-layer">
+      <div class="apc-text-panel active" id="apc-text-imsk2">
+        <div class="apc-item-tag">💻 IMSK · 2. Jahrgang</div>
+        <div class="apc-item-title">CSS dateiintern</div>
+        <div class="apc-item-sub">Inline-Styles · div, p und span · HTML &amp; CSS Grundlagen</div>
+        <button class="apc-cta" onclick="showArticle('imsk2')">Beitrag lesen →</button>
+      </div>
+      <div class="apc-text-panel" id="apc-text-imsk3">
+        <div class="apc-item-tag">💻 IMSK · 3. Jahrgang</div>
+        <div class="apc-item-title">CSS Verschachtelung &amp; Pseudoklassen</div>
+        <div class="apc-item-sub">Verschachtelte Selektoren · :hover Effekte · Interaktivität</div>
+        <button class="apc-cta" onclick="showArticle('imsk3')">Beitrag lesen →</button>
+      </div>
+      <div class="apc-text-panel" id="apc-text-koea4">
+        <div class="apc-item-tag">📣 KOEA · 4. Jahrgang</div>
+        <div class="apc-item-title">PR &amp; Strategische Planung</div>
+        <div class="apc-item-sub">Benchmarking · Personas · Customer Journey</div>
+        <button class="apc-cta" onclick="showArticle('koea4')">Beitrag lesen →</button>
+      </div>
+      <div class="apc-text-panel" id="apc-text-koea5">
+        <div class="apc-item-tag">📣 KOEA · 5. Jahrgang</div>
+        <div class="apc-item-title">Krisenkommunikation</div>
+        <div class="apc-item-sub">Strategie · Timing · Leader · Dark Site · Issues Management</div>
+        <button class="apc-cta" onclick="showArticle('koea5')">Beitrag lesen →</button>
+      </div>
+      <div class="apc-text-panel" id="apc-text-minf1">
+        <div class="apc-item-tag">🎨 MINF · 1. Jahrgang</div>
+        <div class="apc-item-title">Retusche &amp; Montage</div>
+        <div class="apc-item-sub">Kopierstempel · Bereichsreparatur · Bildbearbeitung</div>
+        <button class="apc-cta" onclick="showArticle('minf1')">Beitrag lesen →</button>
+      </div>
+      <div class="apc-text-panel" id="apc-text-minf2">
+        <div class="apc-item-tag">🎨 MINF · 2. Jahrgang</div>
+        <div class="apc-item-title">Storyboard</div>
+        <div class="apc-item-sub">Visuelle Filmplanung · Einstellungsgrößen · Audio &amp; Bild</div>
+        <button class="apc-cta" onclick="showArticle('minf2')">Beitrag lesen →</button>
+      </div>
+      <div class="apc-text-panel" id="apc-text-minf3">
+        <div class="apc-item-tag">🎨 MINF · 3. Jahrgang</div>
+        <div class="apc-item-title">Drucksorten</div>
+        <div class="apc-item-sub">Contrast · Repetition · Alignment · Proximity</div>
+        <button class="apc-cta" onclick="showArticle('minf3')">Beitrag lesen →</button>
+      </div>
+      <div class="apc-text-panel" id="apc-text-ntma3">
+        <div class="apc-item-tag">🌐 NTMA · 3. Jahrgang</div>
+        <div class="apc-item-title">Cisco Packet Tracer</div>
+        <div class="apc-item-sub">IP-Adressen · DHCP · Switches · WLAN-Konfiguration</div>
+        <button class="apc-cta" onclick="showArticle('ntma3')">Beitrag lesen →</button>
+      </div>
+      <div class="apc-text-panel" id="apc-text-ntma4">
+        <div class="apc-item-tag">🌐 NTMA · 4. Jahrgang</div>
+        <div class="apc-item-title">Server &amp; Virtualisierung</div>
+        <div class="apc-item-sub">Oracle VirtualBox · Windows Server · RAID · Backup</div>
+        <button class="apc-cta" onclick="showArticle('ntma4')">Beitrag lesen →</button>
+      </div>
+      <div class="apc-text-panel" id="apc-text-wop4">
+        <div class="apc-item-tag">🧠 WOP · 4. Jahrgang</div>
+        <div class="apc-item-title">12 Angry Men</div>
+        <div class="apc-item-sub">Sozialpsychologie · Stereotypen · Gruppenführung</div>
+        <button class="apc-cta" onclick="showArticle('wop4')">Beitrag lesen →</button>
+      </div>
+      <div class="apc-text-panel" id="apc-text-wop5">
+        <div class="apc-item-tag">🧠 WOP · 5. Jahrgang</div>
+        <div class="apc-item-title">Change Management</div>
+        <div class="apc-item-sub">Lewin · Schein · Unfreezing · Moving · Freezing</div>
+        <button class="apc-cta" onclick="showArticle('wop5')">Beitrag lesen →</button>
+      </div>
+    </div>
+
+    <div class="apc-dots" id="apc-dots"></div>
+  </section>
+
+  <footer><p>© 2025–2026 · Medienportfolio · HAK · Erstellt mit <strong>HTML, CSS &amp; JS</strong></p></footer>
+</div>
+
+<!-- IMSK -->
+<div id="page-imsk" class="page">
+  <div class="subj-header"><div class="subj-header-inner">
+    <button class="subj-back" onclick="showPage('home')">← Zurück</button>
+    <h1 class="subj-title">Informationsmanagement &amp; Softwareentwicklung</h1>
+    <p class="subj-desc">Webentwicklung, CSS-Gestaltung und Stylingtechniken.</p>
+  </div></div>
+  <section class="section"><div class="section-inner"><div class="articles-grid">
+    <a class="art-card" onclick="showArticle('imsk2')">
+      <div class="art-card-img" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe)">💻<div class="art-card-year">2. Jahrgang</div></div>
+      <div class="art-card-body"><div class="art-card-tag">IMSK · CSS Grundlagen</div><div class="art-card-title">CSS dateiintern – Styling direkt in der HTML-Datei</div><div class="art-card-excerpt">Inline-Styles, div-, p- und span-Tags: erste Schritte in HTML und CSS, um eine strukturierte Webseite zu gestalten.</div></div>
+      <div class="art-card-footer"><span class="art-card-read">Beitrag lesen →</span></div>
+    </a>
+    <a class="art-card" onclick="showArticle('imsk3')">
+      <div class="art-card-img" style="background:linear-gradient(135deg,#e0e7ff,#c7d2fe)">🎯<div class="art-card-year">3. Jahrgang</div></div>
+      <div class="art-card-body"><div class="art-card-tag">IMSK · CSS Fortgeschritten</div><div class="art-card-title">CSS Verschachtelung &amp; Pseudoklassen</div><div class="art-card-excerpt">Verschachtelte CSS-Selektoren und interaktive :hover-Effekte für eine benutzerfreundlichere Webseite.</div></div>
+      <div class="art-card-footer"><span class="art-card-read">Beitrag lesen →</span></div>
+    </a>
+  </div></div></section>
+</div>
+
+<!-- KOEA -->
+<div id="page-koea" class="page">
+  <div class="subj-header"><div class="subj-header-inner">
+    <button class="subj-back" onclick="showPage('home')">← Zurück</button>
+    <h1 class="subj-title">Kommunikation &amp; Englisch</h1>
+    <p class="subj-desc">Public Relations, strategische Planung und Krisenkommunikation.</p>
+  </div></div>
+  <section class="section"><div class="section-inner"><div class="articles-grid">
+    <a class="art-card" onclick="showArticle('koea4')">
+      <div class="art-card-img" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)">📰<div class="art-card-year">4. Jahrgang</div></div>
+      <div class="art-card-body"><div class="art-card-tag">KOEA · Public Relations</div><div class="art-card-title">PR &amp; Strategische Planung</div><div class="art-card-excerpt">Benchmarking, Personas und Customer Journey – Kommunikationsmaßnahmen strategisch planen statt zufällig umsetzen.</div></div>
+      <div class="art-card-footer"><span class="art-card-read">Beitrag lesen →</span></div>
+    </a>
+    <a class="art-card" onclick="showArticle('koea5')">
+      <div class="art-card-img" style="background:linear-gradient(135deg,#fee2e2,#fecaca)">🚨<div class="art-card-year">5. Jahrgang</div></div>
+      <div class="art-card-body"><div class="art-card-tag">KOEA · Krisenmanagement</div><div class="art-card-title">Krisenkommunikation – Strategie, Timing &amp; Verantwortung</div><div class="art-card-excerpt">Definitionen, Krisenphasen, Issues Management und konkrete Maßnahmen – denn Schweigen verschärft jede Krise.</div></div>
+      <div class="art-card-footer"><span class="art-card-read">Beitrag lesen →</span></div>
+    </a>
+  </div></div></section>
+</div>
+
+<!-- MINF -->
+<div id="page-minf" class="page">
+  <div class="subj-header"><div class="subj-header-inner">
+    <button class="subj-back" onclick="showPage('home')">← Zurück</button>
+    <h1 class="subj-title">Medieninformatik</h1>
+    <p class="subj-desc">Digitale Bildbearbeitung, Storyboard und Print-Design.</p>
+  </div></div>
+  <section class="section"><div class="section-inner"><div class="articles-grid">
+    <a class="art-card" onclick="showArticle('minf1')">
+      <div class="art-card-img" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0)">🖼️<div class="art-card-year">1. Jahrgang</div></div>
+      <div class="art-card-body"><div class="art-card-tag">MINF · Bildbearbeitung</div><div class="art-card-title">Retusche &amp; Montage</div><div class="art-card-excerpt">Auswahlwerkzeuge, Kopierstempel und Bereichsreparatur – aus zwei Bildern entsteht ein neues Ergebnis.</div></div>
+      <div class="art-card-footer"><span class="art-card-read">Beitrag lesen →</span></div>
+    </a>
+    <a class="art-card" onclick="showArticle('minf2')">
+      <div class="art-card-img" style="background:linear-gradient(135deg,#fef9c3,#fef08a)">🎬<div class="art-card-year">2. Jahrgang</div></div>
+      <div class="art-card-body"><div class="art-card-tag">MINF · Filmproduktion</div><div class="art-card-title">Storyboard – Visuelle Planung einer Filmszene</div><div class="art-card-excerpt">Szenen strukturieren, Einstellungsgrößen festlegen und Bild wie Ton gemeinsam denken – bevor die Kamera läuft.</div></div>
+      <div class="art-card-footer"><span class="art-card-read">Beitrag lesen →</span></div>
+    </a>
+    <a class="art-card" onclick="showArticle('minf3')">
+      <div class="art-card-img" style="background:linear-gradient(135deg,#ffedd5,#fed7aa)">🖨️<div class="art-card-year">3. Jahrgang</div></div>
+      <div class="art-card-body"><div class="art-card-tag">MINF · Print-Design</div><div class="art-card-title">Drucksorten – Analyse nach CRAP-Prinzipien</div><div class="art-card-excerpt">Contrast, Repetition, Alignment, Proximity – eine Broschüre systematisch nach Gestaltungsprinzipien analysieren.</div></div>
+      <div class="art-card-footer"><span class="art-card-read">Beitrag lesen →</span></div>
+    </a>
+  </div></div></section>
+</div>
+
+<!-- NTMA -->
+<div id="page-ntma" class="page">
+  <div class="subj-header"><div class="subj-header-inner">
+    <button class="subj-back" onclick="showPage('home')">← Zurück</button>
+    <h1 class="subj-title">Netzwerkmanagement</h1>
+    <p class="subj-desc">IP-Adressen, Netzwerkgeräte, Cisco Packet Tracer, Virtualisierung und Datensicherung.</p>
+  </div></div>
+  <section class="section"><div class="section-inner"><div class="articles-grid">
+    <a class="art-card" onclick="showArticle('ntma3')">
+      <div class="art-card-img" style="background:linear-gradient(135deg,#cffafe,#a5f3fc)">🔌<div class="art-card-year">3. Jahrgang</div></div>
+      <div class="art-card-body"><div class="art-card-tag">NTMA · Netzwerksimulation</div><div class="art-card-title">Cisco Packet Tracer – Netzwerke simulieren</div><div class="art-card-excerpt">IP-Adressen, DHCP und WLAN-Konfiguration – Netzwerke nicht nur verstehen, sondern praktisch aufbauen.</div></div>
+      <div class="art-card-footer"><span class="art-card-read">Beitrag lesen →</span></div>
+    </a>
+    <a class="art-card" onclick="showArticle('ntma4')">
+      <div class="art-card-img" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)">🖥️<div class="art-card-year">4. Jahrgang</div></div>
+      <div class="art-card-body"><div class="art-card-tag">NTMA · Virtualisierung</div><div class="art-card-title">Server, Virtualisierung &amp; Datensicherung</div><div class="art-card-excerpt">Oracle VirtualBox, Windows Server, RAID und Backup – Verantwortung für Daten und Verfügbarkeit.</div></div>
+      <div class="art-card-footer"><span class="art-card-read">Beitrag lesen →</span></div>
+    </a>
+  </div></div></section>
+</div>
+
+<!-- WOP -->
+<div id="page-wop" class="page">
+  <div class="subj-header"><div class="subj-header-inner">
+    <button class="subj-back" onclick="showPage('home')">← Zurück</button>
+    <h1 class="subj-title">Wirtschaftspsychologie</h1>
+    <p class="subj-desc">Sozialpsychologie, Gruppenverhalten, Change Management und Organisationsentwicklung.</p>
+  </div></div>
+  <section class="section"><div class="section-inner"><div class="articles-grid">
+    <a class="art-card" onclick="showArticle('wop4')">
+      <div class="art-card-img" style="background:linear-gradient(135deg,#fae8ff,#f5d0fe)">⚖️<div class="art-card-year">4. Jahrgang</div></div>
+      <div class="art-card-body"><div class="art-card-tag">WOP · Sozialpsychologie</div><div class="art-card-title">12 Angry Men – Sozialpsychologische Filmanalyse</div><div class="art-card-excerpt">Vorurteile, Stereotypen und Führung in Gruppen – analysiert am Beispiel des Films „12 Angry Men" (1997).</div></div>
+      <div class="art-card-footer"><span class="art-card-read">Beitrag lesen →</span></div>
+    </a>
+    <a class="art-card" onclick="showArticle('wop5')">
+      <div class="art-card-img" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)">🔄<div class="art-card-year">5. Jahrgang</div></div>
+      <div class="art-card-body"><div class="art-card-tag">WOP · Organisationspsychologie</div><div class="art-card-title">Change Management – Lewin, Schein &amp; der menschliche Faktor</div><div class="art-card-excerpt">Unfreezing, Moving, Freezing – und warum Veränderungsprozesse scheitern, wenn der Mensch vergessen wird.</div></div>
+      <div class="art-card-footer"><span class="art-card-read">Beitrag lesen →</span></div>
+    </a>
+  </div></div></section>
+</div>
+
+<!-- ART: IMSK 2 -->
+<div id="page-art-imsk2" class="page"><div class="article-page">
+  <button class="subj-back" onclick="showPage('imsk')">← Zurück zu IMSK</button>
+  <div class="art-meta"><span class="art-meta-badge">💻 IMSK</span><span class="art-meta-badge">2. Jahrgang</span></div>
+  <span class="art-hero-emoji">💻</span>
+  <h1 class="art-title">CSS dateiintern – Styling direkt in der HTML-Datei</h1>
+  <p class="art-intro">In dieser Lernsituation ging es darum, eine einfache HTML-Seite zu erstellen und direkt in der Datei mit CSS zu gestalten – mit Inline-Styles, div-, p- und span-Tags.</p>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">1</div><h2 class="art-section-title">Beschreibung der Lernsituation</h2></div>
+  <div class="art-body">
+    <p>Die Aufgabenstellung verlangte, dass ein Text mit <strong>Inline-Style</strong> formatiert wird, ein <code>&lt;div&gt;</code>-Tag verwendet wird und drei <code>&lt;p&gt;</code>-Tags mit einheitlichem zentralem Styling gestaltet werden. Zusätzlich sollte die Farbdarstellung „RotGrünBlau" mit <code>&lt;span&gt;</code>-Tags umgesetzt werden, wobei die hervorgehobenen Buchstaben zentral in der Datei formatiert werden mussten.</p>
+    <p>Abgegeben werden sollte sowohl ein Screenshot der Darstellung im Browser als auch der Code aus Visual Studio Code.</p>
+  </div>
+  <div class="img-placeholder-grid">
+    <div class="img-placeholder">
+  <img src="IMSK1.PNG" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">2</div><h2 class="art-section-title">Kompetenzen</h2></div>
+  <ul class="kompetenz-list">
+    <li>HTML-Elemente wie div, p und span sinnvoll einsetzen</li>
+    <li>Unterschied zwischen Inline-Styles und internem CSS verstehen</li>
+    <li>Farben, Schriftgrößen und Hintergründe gezielt einsetzen</li>
+    <li>Klar strukturierte Webseite gestalten</li>
+    <li>Webdesign und Content-Erstellung praktisch anwenden</li>
+    <li>Browser-Darstellung und Code-Editor verknüpfen</li>
+  </ul>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">3</div><h2 class="art-section-title">Umsetzung</h2></div>
+  <div class="art-body">
+    <p>Ich habe eine HTML-Datei erstellt, in der zuerst ein Satz mit meinem Namen dargestellt wurde. Dabei wurde ein Teil des Textes direkt mit <strong>Inline-CSS</strong> formatiert – zum Beispiel mit fetter Schrift, einer größeren Schriftgröße und einem grauen Hintergrund für den Nachnamen.</p>
+    <p>Danach habe ich drei <code>&lt;p&gt;</code>-Elemente mit einem gemeinsamen zentralen Stil gestaltet. Diese enthielten persönliche Informationen wie Geburtsdatum, Hobbys und Wohnort. Zusätzlich wurde die Farbdarstellung „RotGrünBlau" so umgesetzt, dass einzelne Buchstaben mithilfe von <code>&lt;span&gt;</code>-Tags hervorgehoben wurden. Das Ergebnis war eine klar gegliederte Übungswebseite, auf der man bereits gut erkennen konnte, wie HTML und CSS zusammenwirken.</p>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">4</div><h2 class="art-section-title">Technische Umsetzung</h2></div>
+  <div class="art-body"><p>Die Seite wurde in <strong>HTML</strong> aufgebaut und intern mit CSS gestaltet. Die Mischung aus Inline-Styling und zentralem CSS half dabei, den Unterschied zwischen direkter und wiederverwendbarer Formatierung zu verstehen. Erstellt wurde die Datei in <strong>Visual Studio Code</strong>.</p></div>
+  <div class="tool-pills"><span class="pill">Visual Studio Code</span><span class="pill">HTML5</span><span class="pill">CSS3 (intern)</span><span class="pill">Inline-Styles</span></div>
+  <div class="code-block"><span class="code-lang">HTML/CSS</span>
+<span class="cmt">&lt;!-- Inline-Style für den Nachnamen --&gt;</span>
+<span class="sel">&lt;p&gt;</span>Mein Name ist <span class="sel">&lt;span</span> <span class="prop">style</span>=<span class="str">"font-weight:bold; font-size:1.2em; background:#ccc"</span><span class="sel">&gt;</span>Nachname<span class="sel">&lt;/span&gt;&lt;/p&gt;</span>
+
+<span class="cmt">&lt;!-- Zentrale Formatierung für p-Tags --&gt;</span>
+<span class="sel">&lt;style&gt;</span>
+  <span class="sel">p</span> { <span class="prop">text-align</span>: <span class="val">center</span>; <span class="prop">font-size</span>: <span class="val">1rem</span>; }
+<span class="sel">&lt;/style&gt;</span>
+
+<span class="cmt">&lt;!-- Farbdarstellung RotGrünBlau --&gt;</span>
+<span class="sel">&lt;p&gt;</span>
+  <span class="sel">&lt;span</span> <span class="prop">style</span>=<span class="str">"color:red"</span><span class="sel">&gt;</span>Rot<span class="sel">&lt;/span&gt;</span>
+  <span class="sel">&lt;span</span> <span class="prop">style</span>=<span class="str">"color:green"</span><span class="sel">&gt;</span>Grün<span class="sel">&lt;/span&gt;</span>
+  <span class="sel">&lt;span</span> <span class="prop">style</span>=<span class="str">"color:blue"</span><span class="sel">&gt;</span>Blau<span class="sel">&lt;/span&gt;</span>
+<span class="sel">&lt;/p&gt;</span></div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">5</div><h2 class="art-section-title">Reflexion</h2></div>
+  <div class="art-body">
+    <p>Die Idee hinter der Umsetzung war, erste Gestaltungsregeln des Webdesigns direkt praktisch anzuwenden. Technisch wurde die Seite in HTML aufgebaut und intern mit CSS gestaltet. Die Mischung aus Inline-Styling und zentralem CSS half mir dabei, den Unterschied zwischen direkter und wiederverwendbarer Formatierung zu verstehen.</p>
+    <p>Da laut Portfolio-Leitfaden besonders der Bereich <strong>Webdesign und Content-Erstellung</strong> relevant ist, eignet sich diese Aufgabe sehr gut als Medienportfolio-Beitrag.</p>
+  </div>
+</div></div>
+
+<!-- ART: IMSK 3 -->
+<div id="page-art-imsk3" class="page"><div class="article-page">
+  <button class="subj-back" onclick="showPage('imsk')">← Zurück zu IMSK</button>
+  <div class="art-meta"><span class="art-meta-badge">💻 IMSK</span><span class="art-meta-badge">3. Jahrgang</span></div>
+  <span class="art-hero-emoji">🎯</span>
+  <h1 class="art-title">CSS Verschachtelung &amp; Pseudoklassen</h1>
+  <p class="art-intro">Eine HTML-Seite mit Wohnortbeschreibung, eingebettetem Bild und interaktivem Menü – der Fokus lag auf verschachtelten CSS-Selektoren und dem :hover-Effekt.</p>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">1</div><h2 class="art-section-title">Beschreibung der Lernsituation</h2></div>
+  <div class="art-body">
+    <p>Es sollte eine neue HTML-Datei erstellt werden, in der oben Name und Wohnort mit einem <code>&lt;h3&gt;</code>-Element eingetragen werden. Danach musste eine <strong>div-Box</strong> gestaltet werden, in der eine Beschreibung des Wohnortes in einem <code>&lt;p&gt;</code>-Tag sowie ein dazu passendes Bild eingebunden werden. Die Formatierung sollte mit <strong>verschachtelten CSS-Selektoren</strong> erfolgen.</p>
+    <p>Zusätzlich sollte darunter ein Menü mit den blinden Links „Firma" und „Kontakt" erstellt werden. Für diese Links musste ein <strong>Hover-Effekt</strong> mit einer Pseudoklasse eingebaut werden. Abgegeben wurden ein Screenshot der Webseite und der Code.</p>
+  </div>
+  <div class="img-placeholder-grid">
+    <div class="img-placeholder">
+  <img src="IMSK2.PNG" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">2</div><h2 class="art-section-title">Kompetenzen</h2></div>
+  <ul class="kompetenz-list">
+    <li>Verschachtelte CSS-Selektoren anwenden</li>
+    <li>Pseudoklasse :hover für Interaktivität einsetzen</li>
+    <li>Bilder sauber in HTML-Struktur einbinden</li>
+    <li>Navigationselemente mit Links gestalten</li>
+    <li>Gezielte Formatierung innerhalb bestimmter div-Bereiche</li>
+    <li>Webseite interaktiver und benutzerfreundlicher machen</li>
+  </ul>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">3</div><h2 class="art-section-title">Umsetzung</h2></div>
+  <div class="art-body">
+    <p>Ich habe eine Webseite gestaltet, die meinen Namen und meinen Wohnort enthält. In einer <code>&lt;div&gt;</code> wurde eine kurze Beschreibung des Ortes eingebaut, ergänzt durch ein passendes Bild. Das <code>&lt;p&gt;</code>-Element wurde mit <strong>hellblauem Hintergrund und fetter Schrift</strong> versehen, während das Bild auf eine Breite von 150 Pixeln skaliert wurde.</p>
+    <p>Unter dieser inhaltlichen Box habe ich eine weitere div als Menü erstellt mit den Links „Firma" und „Kontakt". Mithilfe einer Hover-Pseudoklasse wurde ein Effekt erzeugt, der sichtbar wird, wenn man mit der Maus über die Links fährt. Dadurch wirkte die Webseite nicht nur informativer, sondern auch interaktiver.</p>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">4</div><h2 class="art-section-title">Technische Umsetzung</h2></div>
+  <div class="art-body"><p>Die technische Umsetzung erfolgte mit <strong>HTML und internem CSS</strong>. Durch die verschachtelten Selektoren konnten Elemente innerhalb einer bestimmten div gezielt angesprochen werden, ohne die gesamte Seite zu verändern.</p></div>
+  <div class="tool-pills"><span class="pill">Visual Studio Code</span><span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">Pseudoklasse :hover</span></div>
+  <div class="code-block"><span class="code-lang">CSS</span>
+<span class="cmt">/* Verschachtelter Selektor – p innerhalb der div */</span>
+<span class="sel">div p</span> {
+  <span class="prop">background-color</span>: <span class="val">lightblue</span>;
+  <span class="prop">font-weight</span>: <span class="val">bold</span>;
+}
+<span class="cmt">/* Bild auf 150px begrenzen */</span>
+<span class="sel">div img</span> { <span class="prop">width</span>: <span class="val">150px</span>; }
+
+<span class="cmt">/* Hover-Pseudoklasse für Links */</span>
+<span class="sel">.menu a:hover</span> {
+  <span class="prop">color</span>: <span class="val">blue</span>;
+  <span class="prop">text-decoration</span>: <span class="val">underline</span>;
+}</div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">5</div><h2 class="art-section-title">Reflexion</h2></div>
+  <div class="art-body">
+    <p>Durch die verschachtelten Selektoren konnte ich Elemente innerhalb einer bestimmten div gezielt ansprechen, ohne die gesamte Seite gleich zu formatieren. Der Hover-Effekt machte das Menü benutzerfreundlicher und zeigte, wie <strong>interaktive Webelemente</strong> funktionieren.</p>
+    <p>Das passt sehr gut zu den Portfolio-Vorgaben im Bereich Internet, Social Media und Kommunikation, insbesondere zum Thema Webdesign und Erstellung von Content.</p>
+  </div>
+</div></div>
+
+<!-- ART: KOEA 4 -->
+<div id="page-art-koea4" class="page"><div class="article-page">
+  <button class="subj-back" onclick="showPage('koea')">← Zurück zu KOEA</button>
+  <div class="art-meta"><span class="art-meta-badge">📣 KOEA</span><span class="art-meta-badge">4. Jahrgang</span></div>
+  <span class="art-hero-emoji">📰</span>
+  <h1 class="art-title">PR &amp; Strategische Planung</h1>
+  <p class="art-intro">Im 4. Jahrgang wurden Kommunikationsmaßnahmen nicht zufällig geplant, sondern anhand von Zielgruppen, Vergleichsbeispielen und klaren Zielen strategisch vorbereitet – vom Benchmarking über Personas bis zur Customer Journey.</p>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">1</div><h2 class="art-section-title">Beschreibung der Lernsituation</h2></div>
+  <div class="art-body">
+    <p>Im 4. Jahrgang von KOEA wurde das Thema <strong>Public Relations</strong> mit mehreren Teilbereichen behandelt: strategische Planung, Benchmarking und Ziele, Zielgruppenanalyse mit Personas, Customer Journey sowie Grundbegriffe der PR und eine Einführung in PR und Werbung.</p>
+    <p>Es ging darum, Kommunikationsmaßnahmen nicht zufällig zu planen, sondern anhand von Zielgruppen, Vergleichsbeispielen und klaren Zielen strategisch vorzubereiten. Behandelt wurden unter anderem <strong>Kriterien für Benchmarking</strong>, Beispiele für Personas und die Phasen einer Customer Journey.</p>
+  </div>
+  <div class="img-placeholder-grid">
+    <div class="img-placeholder">
+  <img src="KOEA1.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+<div class="img-placeholder-grid" style="display: flex; flex-direction: column; gap: 20px;"></div>
+    <div class="img-placeholder">
+  <img src="KOEA1.2.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+  </div>
+  <div class="img-placeholder-single">
+  <img src="KOEA1.3.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">2</div><h2 class="art-section-title">Kompetenzen</h2></div>
+  <ul class="kompetenz-list">
+    <li>Erfolgreiche PR braucht genaue Planung</li>
+    <li>Zielgruppen mit Personas beschreiben</li>
+    <li>Kommunikationsziele klar formulieren</li>
+    <li>Unternehmen durch Benchmarking vergleichen</li>
+    <li>Customer Journey kennen und anwenden</li>
+    <li>Strategische Planung und externe Kommunikation</li>
+  </ul>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">3</div><h2 class="art-section-title">Umsetzung</h2></div>
+  <div class="art-body">
+    <p>Im Unterricht wurden verschiedene Instrumente der PR-Planung bearbeitet. Beim <strong>Benchmarking</strong> wurden Kriterien wie optische Gestaltung, Eyecatcher, Wiedererkennungswert und Anreiz zum Anschauen oder Anhören verglichen.</p>
+    <p>Bei der Zielgruppenanalyse wurden <strong>Personas</strong> als typische Vertreter einer Zielgruppe erstellt. In der <strong>Customer Journey</strong> wurde beschrieben, wie potenzielle Kundinnen und Kunden in mehreren Phasen von der ersten Wahrnehmung bis zur Entscheidung begleitet werden. Dadurch wurde deutlich, dass PR nicht nur aus einzelnen Werbemaßnahmen besteht, sondern aus einem geplanten Kommunikationsprozess.</p>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">4</div><h2 class="art-section-title">Technische Umsetzung</h2></div>
+  <div class="art-body"><p>Die Umsetzung bestand vor allem in <strong>Analyse und Planung</strong>: Wer ist die Zielgruppe, welches Ziel soll erreicht werden und welche Inhalte passen zu welcher Phase? Die Arbeit war weniger technisch als in IMSK, aber sehr wichtig für das strategische Denken im Kommunikationsbereich.</p></div>
+  <div class="tool-pills"><span class="pill">Microsoft Word</span><span class="pill">Personas-Methode</span><span class="pill">Customer-Journey-Analyse</span><span class="pill">Benchmarking-Kriterien</span></div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">5</div><h2 class="art-section-title">Reflexion</h2></div>
+  <div class="art-body">
+    <p>Durch diese Inhalte habe ich verstanden, dass erfolgreiche Öffentlichkeitsarbeit eine genaue Planung braucht. Diese Kompetenzen passen direkt zu den Vorgaben des Medienportfolios im Bereich <strong>Kommunikation und Öffentlichkeitsarbeit</strong>, da dort strategische Planung, Kommunikationsinstrumente und externe Kommunikation ausdrücklich genannt werden.</p>
+  </div>
+</div></div>
+
+<!-- ART: KOEA 5 -->
+<div id="page-art-koea5" class="page"><div class="article-page">
+  <button class="subj-back" onclick="showPage('koea')">← Zurück zu KOEA</button>
+  <div class="art-meta"><span class="art-meta-badge">📣 KOEA</span><span class="art-meta-badge">5. Jahrgang</span></div>
+  <span class="art-hero-emoji">🚨</span>
+  <h1 class="art-title">Krisenkommunikation – Strategie, Timing &amp; Verantwortung</h1>
+  <p class="art-intro">Im 5. Jahrgang stand Krisenkommunikation im Mittelpunkt: Definitionen, Fallbeispiele, Krisenphasen, Issues Management und konkrete Maßnahmen – denn Schweigen verschärft jede Krise.</p>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">1</div><h2 class="art-section-title">Beschreibung der Lernsituation</h2></div>
+  <div class="art-body">
+    <p>Im 5. Jahrgang stand das Thema <strong>Krisenkommunikation</strong> im Mittelpunkt. Im Material wurden Definitionen von Krise und Krisenkommunikation, Fallbeispiele, Krisenphasen, Issues Management und konkrete Maßnahmen guter Kommunikation behandelt. Krisenkommunikation soll Vertrauen erhalten, Unsicherheit verringern und Reputationsschäden vermeiden.</p>
+    <p>Wichtige Elemente wie <strong>Leader, Timing, Hotline, Dark Site</strong>, innerbetriebliche Kommunikation, Social Media, Betreuung von Angehörigen, Empathie und vorbereitete Krisenszenarien wurden ausführlich besprochen.</p>
+  </div>
+  <div class="img-placeholder-grid">
+    <div class="img-placeholder">
+  <img src="KOEA2.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+  </div>
+  <div class="img-placeholder-single">
+  <img src="KOEA2.1.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">2</div><h2 class="art-section-title">Kompetenzen</h2></div>
+  <ul class="kompetenz-list">
+    <li>Richtig und verantwortungsvoll kommunizieren</li>
+    <li>Schweigen und verspätete Reaktionen als Risiko erkennen</li>
+    <li>Empathie und interne Kommunikation einsetzen</li>
+    <li>Krisenszenarien im Voraus vorbereiten</li>
+    <li>Issues Management als Frühwarnsystem</li>
+    <li>Krisenmanagement und PR-Strategien im Krisenfall</li>
+  </ul>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">3</div><h2 class="art-section-title">Umsetzung</h2></div>
+  <div class="art-body">
+    <p>Im Rahmen dieser Lernsituation wurden konkrete Fälle analysiert und daraus Aussagen für richtige Krisenkommunikation abgeleitet. In einer Krise ist eine klare <strong>Führungsperson</strong> wichtig, die Verantwortung übernimmt und Orientierung gibt. Ebenso entscheidend ist schnelles Reagieren, auch wenn noch nicht alle Fakten bekannt sind.</p>
+    <p>Weitere Maßnahmen sind eine <strong>Hotline</strong> als Anlaufstelle, eine vorbereitete <strong>Dark Site</strong> zur Bündelung offizieller Informationen, frühe innerbetriebliche Kommunikation, sensible Social-Media-Kommunikation und empathischer Umgang mit Betroffenen. Zudem wurde erklärt, dass Unternehmen mit <strong>Issues Management</strong> kritische Themen früh erkennen und dadurch besser vorbereitet sind.</p>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">4</div><h2 class="art-section-title">Technische Umsetzung</h2></div>
+  <div class="art-body"><p>Die Umsetzung bestand darin, Krisenbeispiele zu analysieren und daraus zentrale Regeln abzuleiten. Im Portfolio können Diagramme der Krisenphasen oder Screenshots von Fallbeispielen ergänzend eingesetzt werden.</p></div>
+  <div class="tool-pills"><span class="pill">Fallbeispiel-Analyse</span><span class="pill">Issues Management</span><span class="pill">Krisenphasen-Modell</span><span class="pill">Dark-Site-Konzept</span><span class="pill">Microsoft PowerPoint</span></div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">5</div><h2 class="art-section-title">Reflexion</h2></div>
+  <div class="art-body">
+    <p>Ich habe gelernt, dass gute Krisenkommunikation geplant, glaubwürdig und menschlich sein muss. Besonders wichtig war für mich die Erkenntnis, dass <strong>strategische Vorbereitung bereits vor einer Krise beginnt</strong>.</p>
+    <p>Diese Inhalte passen direkt zu den Portfolio-Vorgaben, weil dort Krisenmanagement, Krisenkommunikation, Unternehmensverantwortung und Strategien der Öffentlichkeitsarbeit im Krisenfall ausdrücklich genannt werden.</p>
+  </div>
+</div></div>
+
+<!-- ART: MINF 1 -->
+<div id="page-art-minf1" class="page"><div class="article-page">
+  <button class="subj-back" onclick="showPage('minf')">← Zurück zu MINF</button>
+  <div class="art-meta"><span class="art-meta-badge">🎨 MINF</span><span class="art-meta-badge">1. Jahrgang</span></div>
+  <span class="art-hero-emoji">🖼️</span>
+  <h1 class="art-title">Retusche &amp; Montage – Digitale Bildbearbeitung</h1>
+  <p class="art-intro">Im 1. Jahrgang MINF wurden Auswahlwerkzeuge, Retusche und Montage behandelt – mit dem Bereichsreparatur-Werkzeug, dem Kopierstempel und dem Retusche-Werkzeug entstand aus zwei Bildern ein neues Ergebnis.</p>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">1</div><h2 class="art-section-title">Beschreibung der Lernsituation</h2></div>
+  <div class="art-body">
+    <p>Im 1. Jahrgang MINF wurden Auswahlwerkzeuge, Retusche und Montage behandelt. Das Material zeigt Aufgaben mit Bildern aus <strong>Pixabay und Pexels</strong> sowie konkrete Hinweise auf das Bereichsreparatur-Werkzeug, den Kopierstempel und das Retusche-Werkzeug. Außerdem ist eine <strong>Montage-Aufgabe</strong> enthalten, bei der aus zwei Bildern ein neues Endergebnis erstellt wurde.</p>
+  </div>
+  <div class="img-placeholder-grid">
+    <div class="img-placeholder">
+  <img src="MINF1.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+<div class="img-placeholder-grid" style="display: flex; flex-direction: column; gap: 20px;"></div>
+    <div class="img-placeholder">
+  <img src="MINF1.2.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+  </div>
+  <div class="img-placeholder-single">
+  <img src="MINF1.3.jpeg" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">2</div><h2 class="art-section-title">Kompetenzen</h2></div>
+  <ul class="kompetenz-list">
+    <li>Bilder auswählen, bearbeiten und verändern</li>
+    <li>Präzises Arbeiten mit Auswahlwerkzeugen</li>
+    <li>Bereichsreparatur und Kopierstempel einsetzen</li>
+    <li>Bildteile entfernen und natürliche Übergänge schaffen</li>
+    <li>Aus mehreren Bildern eine Montage erstellen</li>
+    <li>Fotografie und Bildbearbeitung praktisch anwenden</li>
+  </ul>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">3</div><h2 class="art-section-title">Umsetzung</h2></div>
+  <div class="art-body">
+    <p>Ich habe mit Bildmaterial aus frei zugänglichen Quellen gearbeitet und dabei verschiedene Bearbeitungswerkzeuge eingesetzt. Beim Retuschieren ging es darum, störende Bildbestandteile zu korrigieren oder zu entfernen. Beim <strong>Kopierstempel</strong> wurde geübt, Bildbereiche sauber zu übertragen, um Übergänge natürlicher wirken zu lassen.</p>
+    <p>Die <strong>Montage-Aufgabe</strong> zeigte zusätzlich, wie aus mehreren Bildern ein neues Gesamtbild mit veränderter Wirkung entstehen kann. Das Ergebnis war ein sichtbar bearbeitetes Endbild, das die gestalterischen Möglichkeiten digitaler Bildbearbeitung gut veranschaulicht.</p>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">4</div><h2 class="art-section-title">Technische Umsetzung</h2></div>
+  <div class="art-body"><p>Die Umsetzung erfolgte in einem <strong>Bildbearbeitungsprogramm</strong>. Ziel war es, Werkzeuge nicht nur theoretisch kennenzulernen, sondern direkt praktisch einzusetzen. Dabei war Genauigkeit besonders wichtig, weil kleine Fehler bei der Retusche schnell sichtbar werden.</p></div>
+  <div class="tool-pills"><span class="pill">Bildbearbeitungsprogramm</span><span class="pill">Bereichsreparatur-Werkzeug</span><span class="pill">Kopierstempel</span><span class="pill">Retusche-Werkzeug</span><span class="pill">Pixabay / Pexels</span></div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">5</div><h2 class="art-section-title">Reflexion</h2></div>
+  <div class="art-body">
+    <p>Durch diese Aufgabe habe ich grundlegende Kompetenzen in der Bildbearbeitung erworben. Besonders wichtig waren das präzise Arbeiten mit Auswahlwerkzeugen und das Entfernen oder Kopieren von Bildteilen mit Retusche-Werkzeugen.</p>
+    <p>Das passt sehr gut zu den Medienportfolio-Vorgaben, da im Bereich Medieninformatik Kompetenzen in <strong>Fotografie, Bildbearbeitung und der praktischen Erstellung medialer Inhalte</strong> ausdrücklich gefordert werden.</p>
+  </div>
+</div></div>
+
+<!-- ART: MINF 2 -->
+<div id="page-art-minf2" class="page"><div class="article-page">
+  <button class="subj-back" onclick="showPage('minf')">← Zurück zu MINF</button>
+  <div class="art-meta"><span class="art-meta-badge">🎨 MINF</span><span class="art-meta-badge">2. Jahrgang</span></div>
+  <span class="art-hero-emoji">🎬</span>
+  <h1 class="art-title">Storyboard – Visuelle Planung einer Filmszene</h1>
+  <p class="art-intro">Im 2. Jahrgang MINF wurde mit Storyboards gearbeitet: Szenen vor der Aufnahme genau planen, Einstellungsgrößen bewusst wählen und Bild sowie Ton gemeinsam strukturieren.</p>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">1</div><h2 class="art-section-title">Beschreibung der Lernsituation</h2></div>
+  <div class="art-body">
+    <p>Im 2. Jahrgang MINF wurde unter anderem mit Storyboards gearbeitet. Im Material ist ein konkretes Storyboard mit dem Titel <strong>„MA03 Storyboard Fargo"</strong> zu sehen. Zusätzlich enthält das Material Tabellen mit Szenennummer, Einstellungsnummer, Dauer, Ort, Einstellungsgröße bzw. Perspektive, Handlung und Audio.</p>
+    <p>Damit wird deutlich, dass es in dieser Lernsituation darum ging, Filmszenen vor der eigentlichen Aufnahme genau zu planen. Verschiedene <strong>Einstellungsgrößen</strong> sollten bewusst eingesetzt werden und Szenen mussten inhaltlich sowie visuell strukturiert werden.</p>
+  </div>
+  <div class="img-placeholder-grid">
+    <div class="img-placeholder">
+  <img src="MINF2.jpeg" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">2</div><h2 class="art-section-title">Kompetenzen</h2></div>
+  <ul class="kompetenz-list">
+    <li>Planung für Film- und Videoprojekte verstehen</li>
+    <li>Geschichte in Bilder und Szenen zerlegen</li>
+    <li>Kameraperspektiven bewusst festlegen</li>
+    <li>Bild und Ton gemeinsam denken</li>
+    <li>Einstellungsgrößen und Übergänge planen</li>
+    <li>Bild-, Ton- und Videobearbeitung in der Medieninformatik</li>
+  </ul>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">3</div><h2 class="art-section-title">Umsetzung</h2></div>
+  <div class="art-body">
+    <p>Für die Umsetzung wurde eine Szene in mehrere Einstellungen gegliedert. In der Tabelle wurden <strong>Dauer, Ort, Einstellungsgröße und Handlung</strong> festgelegt. So konnte schon vor dem Filmen überlegt werden, welche Perspektive für welche Situation passend ist und wie Übergänge zwischen Einstellungen funktionieren.</p>
+    <p>Das gezeichnete Storyboard machte sichtbar, wie die Kamera später aufgebaut sein sollte und welche <strong>Bildwirkung</strong> erzielt werden sollte. Dadurch entstand eine klare Vorlage für die praktische Medienarbeit.</p>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">4</div><h2 class="art-section-title">Technische Umsetzung</h2></div>
+  <div class="art-body"><p>Die Aufgabe wurde zunächst auf <strong>Papier bzw. in tabellarischer Form</strong> vorbereitet. Das war wichtig, weil Filmgestaltung nicht nur aus spontanen Ideen besteht, sondern aus visueller Planung. Ein gutes Storyboard spart später Zeit, sorgt für Klarheit im Team und macht die gestalterische Idee nachvollziehbar.</p></div>
+  <div class="tool-pills"><span class="pill">Storyboard-Vorlage</span><span class="pill">Tabellarische Planung</span><span class="pill">Einstellungsgrößen-Konzept</span><span class="pill">Audio-Planung</span></div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">5</div><h2 class="art-section-title">Reflexion</h2></div>
+  <div class="art-body">
+    <p>Durch diese Aufgabe habe ich gelernt, wie wichtig <strong>Planung für Film- und Videoprojekte</strong> ist. Ein Storyboard hilft dabei, eine Geschichte in einzelne Bilder und Szenen zu zerlegen, Kameraperspektiven festzulegen und die spätere Aufnahme zu strukturieren.</p>
+    <p>Außerdem habe ich geübt, Bild und Ton gemeinsam zu denken, weil auch <strong>Audio, Dialog und Musik</strong> im Plan berücksichtigt wurden.</p>
+  </div>
+</div></div>
+
+<!-- ART: MINF 3 -->
+<div id="page-art-minf3" class="page"><div class="article-page">
+  <button class="subj-back" onclick="showPage('minf')">← Zurück zu MINF</button>
+  <div class="art-meta"><span class="art-meta-badge">🎨 MINF</span><span class="art-meta-badge">3. Jahrgang</span></div>
+  <span class="art-hero-emoji">🖨️</span>
+  <h1 class="art-title">Drucksorten – Analyse nach CRAP-Gestaltungsprinzipien</h1>
+  <p class="art-intro">Im 3. Jahrgang MINF wurde eine Broschüre nach Contrast, Repetition, Alignment und Proximity analysiert – Gestaltung nicht nur sehen, sondern begründen können.</p>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">1</div><h2 class="art-section-title">Beschreibung der Lernsituation</h2></div>
+  <div class="art-body">
+    <p>Im 3. Jahrgang MINF wurde eine Drucksorte analysiert. Zwei <strong>Bildvarianten einer Broschüre</strong> wurden untersucht und nach den Gestaltungsprinzipien <strong>Contrast, Repetition, Alignment und Proximity</strong> ausgewertet. Beschrieben wurden unter anderem Überschriften, Farben, Störer, Slogans, die Wiederholung bestimmter Figuren sowie die Anordnung von Text und Grafik.</p>
+  </div>
+  <div class="img-placeholder-grid">
+    <div class="img-placeholder">
+  <img src="MINF3.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+<div class="img-placeholder-grid" style="display: flex; flex-direction: column; gap: 20px;"></div>
+    <div class="img-placeholder">
+  <img src="MINF3.1.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">2</div><h2 class="art-section-title">Kompetenzen</h2></div>
+  <ul class="kompetenz-list">
+    <li>Drucksorten gezielt gestalterisch analysieren</li>
+    <li>Kontrast, Wiederholung, Ausrichtung und Nähe erkennen</li>
+    <li>Zusammenhang zwischen Design und Wirkung verstehen</li>
+    <li>Fachsprache im Printdesign anwenden</li>
+    <li>Designentscheidungen bewusst wahrnehmen und begründen</li>
+    <li>Print und Design mit DTP als Kompetenzbereich</li>
+  </ul>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">3</div><h2 class="art-section-title">Umsetzung</h2></div>
+  <div class="art-body">
+    <p>Ich habe eine Broschüre systematisch untersucht. Dabei wurde zum Beispiel festgehalten, dass die <strong>Überschriften stark hervorgehoben</strong> sind, dass Farben wie Rot, Blau und Grün wiederholt werden und dass bestimmte Figuren mehrfach vorkommen, wodurch ein einheitlicher Gesamteindruck entsteht.</p>
+    <p>Auch die Anordnung der Texte und Bilder wurde analysiert: viele Inhalte waren linksbündig oder regelmäßig angeordnet (<strong>Alignment</strong>), und zusammengehörige Informationen wurden bewusst nahe beieinander platziert (<strong>Proximity</strong>). So konnte ich zeigen, warum die Drucksorte verständlich und gestalterisch stimmig wirkt.</p>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">4</div><h2 class="art-section-title">Technische Umsetzung</h2></div>
+  <div class="art-body"><p>Die Umsetzung bestand in einer <strong>gestalterischen Analyse</strong>, nicht in einer Neugestaltung. Die vier CRAP-Prinzipien dienten als strukturiertes Analysewerkzeug, mit dem jedes Gestaltungsmerkmal der Broschüre fachlich eingeordnet werden konnte.</p></div>
+  <div class="tool-pills"><span class="pill">Contrast</span><span class="pill">Repetition</span><span class="pill">Alignment</span><span class="pill">Proximity</span><span class="pill">Printdesign-Analyse</span></div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">5</div><h2 class="art-section-title">Reflexion</h2></div>
+  <div class="art-body">
+    <p>Dadurch habe ich geübt, Designentscheidungen bewusst wahrzunehmen und fachlich zu beschreiben. Das ist für spätere eigene Drucksorten sehr hilfreich, weil man nur dann gezielt gestalten kann, wenn man gute Gestaltung zuerst <strong>erkennt und begründen kann</strong>.</p>
+    <p>Die Aufgabe passt damit sehr gut zu den Portfolio-Vorgaben im Bereich <strong>Print und Design mit DTP</strong>.</p>
+  </div>
+</div></div>
+
+<!-- ART: NTMA 3 -->
+<div id="page-art-ntma3" class="page"><div class="article-page">
+  <button class="subj-back" onclick="showPage('ntma')">← Zurück zu NTMA</button>
+  <div class="art-meta"><span class="art-meta-badge">🌐 NTMA</span><span class="art-meta-badge">3. Jahrgang</span></div>
+  <span class="art-hero-emoji">🔌</span>
+  <h1 class="art-title">Cisco Packet Tracer – Netzwerke simulieren &amp; konfigurieren</h1>
+  <p class="art-intro">Im 3. Jahrgang NTMA wurden Netzwerkgrundlagen nicht nur theoretisch erklärt, sondern direkt in Cisco Packet Tracer praktisch simuliert – von IP-Adressen über DHCP bis zum WLAN-Access-Point.</p>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">1</div><h2 class="art-section-title">Beschreibung der Lernsituation</h2></div>
+  <div class="art-body">
+    <p>Im 3. Jahrgang NTMA wurden zahlreiche Grundlagen der Netzwerktechnik behandelt: IP-Adressen, private und öffentliche Netze, Subnetze, Hardware, Access Points, Router, Switches und <strong>Cisco Packet Tracer</strong>. Besonders passend für das Medienportfolio ist der Bereich Cisco Packet Tracer, weil dort konkrete Netzwerkaufgaben simuliert wurden, etwa Netzwerke mit PCs und Switches, <strong>DHCP-Konfigurationen</strong> oder WLAN-Zugänge.</p>
+    <p>Das Material erklärt außerdem die Rolle von Switches und Routern sowie die Bedeutung des <strong>Standard Gateways</strong>.</p>
+  </div>
+  <div class="img-placeholder-grid">
+    <div class="img-placeholder">
+  <img src="NTMA1.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+<div class="img-placeholder-grid" style="display: flex; flex-direction: column; gap: 20px;"></div>
+    <div class="img-placeholder">
+  <img src="NTMA1.2.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">2</div><h2 class="art-section-title">Kompetenzen</h2></div>
+  <ul class="kompetenz-list">
+    <li>Netzwerkaufbau und Gerätekommunikation verstehen</li>
+    <li>Switches, Router und Access Points einsetzen</li>
+    <li>IP-Adressen und Subnetze konfigurieren</li>
+    <li>DHCP-Server einrichten und verstehen</li>
+    <li>Netzwerke in Cisco Packet Tracer simulieren</li>
+    <li>Standard Gateway und Routing-Grundlagen kennen</li>
+  </ul>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">3</div><h2 class="art-section-title">Umsetzung</h2></div>
+  <div class="art-body">
+    <p>In Cisco Packet Tracer wurden Netzwerke mit mehreren PCs und Switches aufgebaut. Dabei mussten Geräte verbunden, passende Kabel gewählt und Netzwerkeinstellungen korrekt vorgenommen werden. Zu den Aufgaben gehörte etwa, ein kleines Netzwerk mit <strong>zehn PCs und einem Switch</strong> zu erstellen, damit die PCs ihre IP-Konfiguration über einen DHCP-Server erhalten.</p>
+    <p>Eine weitere Aufgabe bestand darin, einen <strong>WLAN-Access-Point mit drei Endgeräten</strong> zu konfigurieren. Zusätzlich wurde thematisiert, dass für die Verbindung verschiedener Netzwerke ein Router nötig ist und dessen IP-Adresse bei den PCs als Standard Gateway hinterlegt werden muss.</p>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">4</div><h2 class="art-section-title">Technische Umsetzung</h2></div>
+  <div class="art-body"><p>Die Umsetzung war stark <strong>praxisorientiert</strong>: Netzwerke wurden nicht nur beschrieben, sondern in einer Simulationsumgebung aufgebaut. Dadurch wurde klar, wie wichtig saubere Konfigurationen sind und wie Fehler in der Adressierung oder Verkabelung die Kommunikation verhindern können.</p></div>
+  <div class="tool-pills"><span class="pill">Cisco Packet Tracer</span><span class="pill">IPv4 / Subnetting</span><span class="pill">DHCP-Konfiguration</span><span class="pill">WLAN-Access-Point</span><span class="pill">Switch &amp; Router</span></div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">5</div><h2 class="art-section-title">Reflexion</h2></div>
+  <div class="art-body">
+    <p>Durch diese Lernsituation habe ich verstanden, wie ein Netzwerk aufgebaut ist und wie Geräte miteinander kommunizieren. Besonders wichtig war für mich, dass Netzwerke nicht nur theoretisch erklärt wurden, sondern im Cisco Packet Tracer <strong>praktisch simuliert</strong> werden konnten. Damit passt das Thema ideal zu den Portfolio-Vorgaben für Netzwerkmanagement.</p>
+  </div>
+</div></div>
+
+<!-- ART: NTMA 4 -->
+<div id="page-art-ntma4" class="page"><div class="article-page">
+  <button class="subj-back" onclick="showPage('ntma')">← Zurück zu NTMA</button>
+  <div class="art-meta"><span class="art-meta-badge">🌐 NTMA</span><span class="art-meta-badge">4. Jahrgang</span></div>
+  <span class="art-hero-emoji">🖥️</span>
+  <h1 class="art-title">Server, Virtualisierung &amp; Datensicherung</h1>
+  <p class="art-intro">Im 4. Jahrgang NTMA wurden Datensicherheit, RAID, Backup, Virtualisierung und Serverinstallation behandelt – mit praktischer Arbeit in Oracle VirtualBox und Windows Server.</p>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">1</div><h2 class="art-section-title">Beschreibung der Lernsituation</h2></div>
+  <div class="art-body">
+    <p>Im 4. Jahrgang NTMA wurde ein sehr umfangreiches Thema bearbeitet: Datensicherheit, Backup, RAID, NAS, Cloud, Failover, Virtualisierung, <strong>Serverinstallation</strong>, Antivirensoftware und Sicherheitsfeatures. Besonders deutlich wird im Material die praktische Arbeit mit <strong>Oracle VirtualBox</strong> und Windows Server. Dort wurden EFI, „Volle Größe erzeugen", Datacenter Evaluation, Backup der virtuellen Maschine und Schutzmaßnahmen behandelt.</p>
+  </div>
+  <div class="img-placeholder-grid">
+    <div class="img-placeholder">
+  <img src="NTMA2.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+<div class="img-placeholder-grid" style="display: flex; flex-direction: column; gap: 20px;"></div>
+    <div class="img-placeholder">
+  <img src="NTMA2.2.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+</div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">2</div><h2 class="art-section-title">Kompetenzen</h2></div>
+  <ul class="kompetenz-list">
+    <li>Virtuelle Server einrichten und konfigurieren</li>
+    <li>Datensicherung in Unternehmen verstehen</li>
+    <li>Unterschied Backup vs. Synchronisation kennen</li>
+    <li>RAID-Schutz und seine Grenzen einschätzen</li>
+    <li>Sicherheitssoftware und Recovery-Strategien kennen</li>
+    <li>Datenschutz, Datensicherung und Datenverwaltung</li>
+  </ul>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">3</div><h2 class="art-section-title">Umsetzung</h2></div>
+  <div class="art-body">
+    <p>In <strong>Oracle VirtualBox</strong> wurde eine virtuelle Maschine vorbereitet und ein Windows-Server-System installiert. Dabei wurde erklärt, was <strong>EFI</strong> bedeutet und warum man bei der Installation bestimmte Optionen gezielt auswählt.</p>
+    <p>Danach wurde thematisiert, wie ein <strong>Backup der virtuellen Maschine</strong> erstellt werden kann, indem die Datei im Explorer kopiert und gesichert wird. Im Material wird TotalAV als Antivirenprogramm genannt, insbesondere wegen des Schutzes vor Ransomware. Parallel wurden theoretische Grundlagen zu <strong>RAID, NAS, Cloud, S.M.A.R.T., Failover und Disaster Recovery</strong> behandelt.</p>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">4</div><h2 class="art-section-title">Technische Umsetzung</h2></div>
+  <div class="art-body"><p>Die Aufgabe kombinierte Theorie und Praxis: Einerseits konkrete Einrichtungsschritte in einer virtuellen Umgebung, andererseits die Überlegung, wie Systeme <strong>sicher, stabil und wiederherstellbar</strong> gemacht werden können.</p></div>
+  <div class="tool-pills"><span class="pill">Oracle VirtualBox</span><span class="pill">Windows Server</span><span class="pill">EFI / BIOS</span><span class="pill">Backup-Strategie</span><span class="pill">RAID</span><span class="pill">S.M.A.R.T. / Failover</span></div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">5</div><h2 class="art-section-title">Reflexion</h2></div>
+  <div class="art-body">
+    <p>Dadurch wurde mir bewusst, dass <strong>Netzwerkmanagement nicht nur aus Verbindung und Hardware besteht</strong>, sondern auch aus Verantwortung für Daten und Verfügbarkeit. Ein Backup ist nicht dasselbe wie eine Synchronisation – und RAID ersetzt kein Backup.</p>
+    <p>Genau solche Inhalte werden im Leitfaden für Netzwerkmanagement ausdrücklich genannt: Datenschutz, Datensicherung, Datenverwaltung und praktische Anwendungen in bestehenden Netzwerken.</p>
+  </div>
+</div></div>
+
+<!-- ART: WOP 4 -->
+<div id="page-art-wop4" class="page"><div class="article-page">
+  <button class="subj-back" onclick="showPage('wop')">← Zurück zu WOP</button>
+  <div class="art-meta"><span class="art-meta-badge">🧠 WOP</span><span class="art-meta-badge">4. Jahrgang</span></div>
+  <span class="art-hero-emoji">⚖️</span>
+  <h1 class="art-title">12 Angry Men – Sozialpsychologische Filmanalyse</h1>
+  <p class="art-intro">Der Film „12 Angry Men" (1997) zeigt eindrucksvoll, wie Vorurteile, Gruppendruck und Führungsverhalten reale Entscheidungsprozesse beeinflussen – und was das über uns als soziale Wesen aussagt.</p>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">1</div><h2 class="art-section-title">Beschreibung der Lernsituation</h2></div>
+  <div class="art-body">
+    <p>Im 4. Jahrgang WOP haben wir uns mit dem Thema <strong>Sozialpsychologie</strong> beschäftigt – konkret damit, wie Menschen in Gruppen denken, urteilen und entscheiden. Der Film „12 Angry Men" diente als realistisches Fallbeispiel, an dem zentrale sozialpsychologische Konzepte wie <strong>Stereotypen, Diskriminierung, Gruppendynamik und Führung</strong> greifbar gemacht wurden.</p>
+    <p>Der Ausgangspunkt war die Frage: Warum urteilen Menschen so, wie sie urteilen – und wie stark beeinflussen soziale Faktoren wie Herkunft, Umfeld oder Gruppendruck unser Denken und unsere Entscheidungen?</p>
+  </div>
+  <div class="img-placeholder-grid">
+    <div class="img-placeholder">
+  <img src="WOP1.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+<div class="img-placeholder-grid" style="display: flex; flex-direction: column; gap: 20px;"></div>
+    <div class="img-placeholder">
+  <img src="WOP1.2.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+  </div>
+  <div class="img-placeholder-single">
+  <img src="WOP1.3.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">2</div><h2 class="art-section-title">Kompetenzen</h2></div>
+  <ul class="kompetenz-list">
+    <li>Einfluss von Vorurteilen auf Wahrnehmung verstehen</li>
+    <li>Gruppendruck und Entscheidungsfindung analysieren</li>
+    <li>Aufgabenorientierte Führung in Gruppen erkennen</li>
+    <li>Sachliche Argumentation als Führungsinstrument</li>
+    <li>Sozialpsychologische Konzepte auf reale Situationen anwenden</li>
+    <li>Kommunikation und Verhalten von Menschen in Gruppen</li>
+  </ul>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">3</div><h2 class="art-section-title">Umsetzung</h2></div>
+  <div class="art-body">
+    <p><strong>Vorurteile und Stereotypen</strong> entstehen, wenn Menschen andere aufgrund von Merkmalen wie Herkunft, Aussehen oder sozialem Umfeld pauschal beurteilen – ohne die Person wirklich zu kennen. Im Film wird dieser Mechanismus sichtbar: Mehrere Geschworene urteilen über den Angeklagten nicht aufgrund von Beweisen, sondern aufgrund vorgefasster Meinungen. Dies ist ein klassisches Beispiel für <strong>Attributionsfehler</strong> – wir schreiben anderen Menschen Eigenschaften zu, die eher mit unseren eigenen Annahmen zu tun haben als mit der Realität.</p>
+    <p><strong>Gruppendynamik</strong> beschreibt, wie die Gruppe als Ganzes das Denken des Einzelnen beeinflusst. Konformitätsdruck, der Wunsch nach Harmonie und die Angst vor Ablehnung können dazu führen, dass Menschen ihre echte Meinung zurückhalten – auch wenn sie innerlich anderer Ansicht sind. Dieses Phänomen nennt sich <strong>Groupthink</strong>: Die Gruppe kommt zu einem gemeinsamen Urteil, das keiner für sich allein so getroffen hätte.</p>
+    <p><strong>Führung durch Argumentation</strong> zeigt der Film am Beispiel von Geschworener Nr. 8: Er überzeugt nicht durch Autorität oder Lautstärke, sondern durch ruhige, sachliche Fragen und das systematische Hinterfragen von Annahmen. Das ist ein Beispiel für <strong>aufgabenorientierte Führung</strong> – der Fokus liegt auf dem Ziel (gerechtes Urteil), nicht auf der eigenen Position.</p>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">4</div><h2 class="art-section-title">Technische Umsetzung</h2></div>
+  <div class="art-body"><p>Die Lerninhalte wurden mithilfe einer <strong>strukturierten Präsentation</strong> in Microsoft PowerPoint aufbereitet. Die sozialpsychologischen Konzepte wurden mit konkreten Filmszenen verknüpft, um Theorie und Praxis direkt gegenüberzustellen.</p></div>
+  <div class="tool-pills"><span class="pill">Microsoft PowerPoint</span><span class="pill">Sozialpsychologie</span><span class="pill">Stereotypen-Theorie</span><span class="pill">Groupthink</span><span class="pill">Attributionsfehler</span><span class="pill">Gruppenführung</span></div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">5</div><h2 class="art-section-title">Reflexion</h2></div>
+  <div class="art-body">
+    <p>Das Thema hat mir gezeigt, wie stark soziale und psychologische Faktoren unser Denken lenken – oft ohne dass wir es merken. Vorurteile sind nicht immer böswillig; sie entstehen aus Vereinfachungen, die unser Gehirn automatisch macht. Genau deshalb sind sie so schwer zu erkennen und zu überwinden.</p>
+    <p>Die Erkenntnis, dass eine einzige Person durch ruhige, sachliche Argumentation eine gesamte Gruppe zum Umdenken bringen kann, hat mich besonders beeindruckt. Das zeigt: <strong>Führungsstärke liegt nicht in Lautstärke, sondern in Klarheit.</strong></p>
+  </div>
+</div></div>
+
+<!-- ART: WOP 5 -->
+<div id="page-art-wop5" class="page"><div class="article-page">
+  <button class="subj-back" onclick="showPage('wop')">← Zurück zu WOP</button>
+  <div class="art-meta"><span class="art-meta-badge">🧠 WOP</span><span class="art-meta-badge">5. Jahrgang</span></div>
+  <span class="art-hero-emoji">🔄</span>
+  <h1 class="art-title">Change Management – Lewin, Schein &amp; der menschliche Faktor</h1>
+  <p class="art-intro">Im 5. Jahrgang WOP wurde Change Management mit den Modellen von Lewin und Schein analysiert: Unfreezing, Moving, Freezing – und warum viele Transformationen scheitern, wenn der Mensch vergessen wird.</p>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">1</div><h2 class="art-section-title">Beschreibung der Lernsituation</h2></div>
+  <div class="art-body">
+    <p>Im 5. Jahrgang WOP wurde das Thema <strong>Change Management</strong> behandelt. Das Material umfasst Wiederholungen zu Biases, Widerstand in Veränderungsprozessen und vor allem die Modelle von <strong>Lewin und Schein</strong>. Genannt werden die drei Phasen Unfreezing, Moving und Freezing nach Lewin sowie Scheins kognitive Erweiterung dieses Modells.</p>
+    <p>Im Material wird Change Management als tiefgreifende Veränderung von Abteilungen oder der gesamten Organisation beschrieben. Außerdem wird angesprochen, dass <strong>viele Transformationen scheitern</strong> und dass Mitarbeitende den Wandel verstehen müssen.</p>
+  </div>
+  <div class="img-placeholder-grid">
+    <div class="img-placeholder">
+  <img src="WOP2.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+<div class="img-placeholder-grid" style="display: flex; flex-direction: column; gap: 20px;"></div>
+    <div class="img-placeholder">
+  <img src="WOP2.2.png" alt="Screenshot" style="max-width: 700px; width: 1100px; height: auto;">
+</div>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">2</div><h2 class="art-section-title">Kompetenzen</h2></div>
+  <ul class="kompetenz-list">
+    <li>Veränderungen müssen psychologisch begleitet werden</li>
+    <li>Menschen müssen Veränderung erst akzeptieren</li>
+    <li>Psychologische Sicherheit als Erfolgsfaktor</li>
+    <li>Rollenmodelle und Versuch &amp; Irrtum als Lernmechanismen</li>
+    <li>Kommunikation als zentrales Change-Instrument</li>
+    <li>Change-Prozesse, Organisationsentwicklung und Psychologie</li>
+  </ul>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">3</div><h2 class="art-section-title">Umsetzung</h2></div>
+  <div class="art-body">
+    <p>In der Präsentation wurde zunächst das Grundmodell von <strong>Lewin</strong> mit den Phasen Auflockern, Hinüberleiten und Verfestigen behandelt. Danach wurde gezeigt, wie <strong>Schein</strong> dieses Modell erweitert: Beim <strong>Unfreezing</strong> geht es um Unzufriedenheit, Diskonfirmation und Überlebensangst, die durch psychologische Sicherheit ausgeglichen werden müssen.</p>
+    <p>Beim <strong>Moving</strong> beschreibt Schein zwei Mechanismen: Lernen durch Identifikation mit einem Rollenmodell und Lernen durch Versuch und Irrtum bzw. Scanning. Beim <strong>Freezing</strong> geht es darum, dass neues Verhalten zur Person passen muss, damit es stabil bleibt. Zusätzlich wird hervorgehoben, dass Mitarbeitende verstehen müssen, warum und wie sich ihr Arbeitsbereich verändert.</p>
+  </div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">4</div><h2 class="art-section-title">Technische Umsetzung</h2></div>
+  <div class="art-body"><p>Die Umsetzung bestand in einer theoretischen, aber sehr praxisnahen Auseinandersetzung mit Veränderungsprozessen. Für die Präsentation wurde das Lewin-Modell visuell dargestellt und Scheins Erweiterung schriftlich gegenübergestellt.</p></div>
+  <div class="tool-pills"><span class="pill">Microsoft PowerPoint</span><span class="pill">Lewin-Modell</span><span class="pill">Schein-Erweiterung</span><span class="pill">Change-Phasen-Analyse</span><span class="pill">Widerstandsmanagement</span></div>
+  <hr class="art-divider">
+  <div class="art-section-label"><div class="art-section-num">5</div><h2 class="art-section-title">Reflexion</h2></div>
+  <div class="art-body">
+    <h3 style="font-family:var(--ff-d);font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:.6rem;margin-top:.25rem;">Was habe ich gelernt?</h3>
+    <p>Ich habe verstanden, dass Veränderungen in Organisationen nicht einfach „umgesetzt" werden können, sondern <strong>psychologisch begleitet werden müssen</strong>. Besonders wichtig war die Erkenntnis, dass Menschen zuerst überhaupt bereit sein müssen, Veränderung zu akzeptieren – das beschreibt Lewins Phase des <strong>Unfreezing</strong>. Erst wenn alte Denkmuster aufgelockert sind, ist echter Wandel möglich. Scheins Erweiterung hat mir außerdem gezeigt, dass Lernen in Veränderungsprozessen auf zwei Wegen funktioniert: durch Identifikation mit einem Rollenmodell oder durch eigenes Ausprobieren und Scheitern. Beides ist legitim und notwendig.</p>
+
+    <h3 style="font-family:var(--ff-d);font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:.6rem;margin-top:1.4rem;">Welche Auswirkungen hat dies auf mich?</h3>
+    <p>Dieses Thema hat meine Sichtweise auf Veränderung grundlegend verändert. Früher hätte ich gedacht, dass es reicht, eine gute Idee zu haben und sie umzusetzen. Jetzt weiß ich: <strong>Wer Wandel führen will, muss zuerst Menschen verstehen.</strong> Widerstand gegen Veränderung ist kein Zeichen von Sturheit – er ist ein natürlicher psychologischer Schutzmechanismus. Wer das ignoriert, scheitert, egal wie gut der Plan ist.</p>
+    <p>Für meine eigene Zukunft – ob im Beruf, in Projekten oder im privaten Umfeld – nehme ich mit: Veränderung braucht Zeit, Kommunikation und <strong>psychologische Sicherheit</strong>. Menschen müssen das Gefühl haben, dass sie scheitern dürfen, ohne sofort abgestraft zu werden. Nur so entsteht echter, nachhaltiger Wandel.</p>
+  </div>
+</div></div>
+
+<script>
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const t = document.getElementById('page-' + name);
+    if (t) { t.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const n = document.getElementById('nav-' + name);
+    if (n) n.classList.add('active');
+  }
+  function showArticle(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const t = document.getElementById('page-art-' + id);
+    if (t) { t.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  }
+  // ── NUMBER COUNTER ANIMATION ──
+  (function() {
+    const nums = document.querySelectorAll('.stat-num[data-target]');
+    nums.forEach(el => {
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      if (suffix === 'HAK' || target === 0) { el.textContent = 'HAK'; return; }
+      const duration = 1400;
+      const step = 16;
+      const steps = Math.ceil(duration / step);
+      let current = 0;
+      el.textContent = '0';
+      const inc = setInterval(() => {
+        current++;
+        const val = Math.round((current / steps) * target);
+        el.textContent = val;
+        if (current >= steps) { el.textContent = target; clearInterval(inc); }
+      }, step);
+    });
+  })();
+
+  // ── APPLE-STYLE CAROUSEL ──
+  (function() {
+    const items = Array.from(document.querySelectorAll('.apc-item'));
+    const dotsEl = document.getElementById('apc-dots');
+    const n = items.length;
+    let cur = 0;
+    let timer = null;
+    const INTERVAL = 4200;
+
+    // Build dots
+    items.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'apc-dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => apcSet(i);
+      dotsEl.appendChild(d);
+    });
+
+    function getPos(i) {
+      const diff = ((i - cur) % n + n) % n;
+      if (diff === 0) return 'pos-center';
+      if (diff === 1) return 'pos-next';
+      if (diff === n - 1) return 'pos-prev';
+      if (diff === 2) return 'pos-far-next';
+      return 'pos-far-prev';
+    }
+
+    function render() {
+      items.forEach((el, i) => {
+        el.className = 'apc-item ' + getPos(i);
+      });
+      document.querySelectorAll('.apc-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === cur);
+      });
+      // Switch text panel
+      document.querySelectorAll('.apc-text-panel').forEach(p => p.classList.remove('active'));
+      const activeArticle = items[cur].dataset.article;
+      const panel = document.getElementById('apc-text-' + activeArticle);
+      if (panel) panel.classList.add('active');
+    }
+
+    window.apcGo = function(dir) {
+      cur = ((cur + dir) % n + n) % n;
+      render();
+      resetTimer();
+    };
+
+    function apcSet(i) { cur = i; render(); resetTimer(); }
+
+    function startTimer() {
+      return setInterval(() => { cur = (cur + 1) % n; render(); }, INTERVAL);
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timer = startTimer();
+    }
+
+    // Click: center = open article, side = navigate
+    items.forEach(el => {
+      el.addEventListener('click', () => {
+        if (el.classList.contains('pos-center')) {
+          showArticle(el.dataset.article);
+        } else {
+          apcSet(items.indexOf(el));
+        }
+      });
+    });
+
+    // Never pause on hover — always keep running
+    render();
+    timer = startTimer();
+  })();
+
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  document.querySelectorAll('.subject-card, .art-card').forEach(c => c.addEventListener('click', e => e.preventDefault()));
+  document.getElementById('nav-home').classList.add('active');
+</script>
+</body>
+</html>
